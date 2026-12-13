@@ -1,0 +1,22 @@
+services:
+  iSponsorBlockTV:
+    image: ghcr.io/dmunozv04/isponsorblocktv
+    container_name: iSponsorBlockTV
+    restart: unless-stopped
+    volumes:
+      - ./data:/app/data
+
+  isponsorblocktv-web:
+    image: ghcr.io/dmunozv04/isponsorblocktv
+    container_name: iSponsorBlockTV-web
+    restart: unless-stopped
+    entrypoint: ["python3", "-u", "/web/web.py"]
+    environment:
+      - TARGET_CONTAINER=iSponsorBlockTV   # must match container_name above
+      - PORT=8098
+    ports:
+      - "8098:8098"
+    volumes:
+      - ./data:/app/data                    # same folder as iSponsorBlockTV
+      - ./web.py:/web/web.py:ro
+      - /var/run/docker.sock:/var/run/docker.sock
